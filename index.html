@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Barra 年年好市集 - 代幣管理系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+      
+      /* 全域重置與寬度保護 */
+      * {
+        box-sizing: border-box !important;
+        -webkit-font-smoothing: antialiased;
+        max-width: 100%;
+      }
+
+      html, body {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        background-color: #fffaf0;
+        color: #4A4A4A;
+      }
+
+      body {
+        font-family: 'Noto Sans TC', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* 徹底移除輸入框灰色塊與重疊陰影 */
+      input, select, textarea {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #4A4A4A !important;
+        box-shadow: none !important;
+        filter: none !important;
+        border: 1px solid #FFD1DF !important; /* 統一淺粉色單層邊框 */
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        outline: none !important;
+        border-radius: 20px !important;
+        padding: 12px 15px !important;
+        font-size: 16px !important; /* 防止行動裝置輸入時自動縮放 */
+        transition: border-color 0.2s ease;
+      }
+
+      input:focus {
+        border-color: #f48fb1 !important; /* Pink-300 */
+      }
+
+      /* 圖示輸入框專用 Padding：增加到 50px 確保安全間距 */
+      .has-icon {
+        padding-left: 50px !important;
+      }
+
+      /* 圖示絕對定位邏輯 */
+      .input-icon-wrapper {
+        position: absolute !important;
+        left: 18px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        z-index: 10;
+      }
+
+      /* 移除 Chrome/Safari/Firefox/Edge 數字微調鈕 (箭頭) */
+      input::-webkit-outer-spin-button,
+      input::-webkit-inner-spin-button {
+        -webkit-appearance: none !important;
+        margin: 0 !important;
+      }
+      input[type=number] {
+        -moz-appearance: textfield !important;
+      }
+
+      .app-card {
+        width: 95% !important;
+        max-width: 650px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        background-color: white;
+        overflow: hidden;
+        border-radius: 2rem;
+      }
+
+      /* 表格固定佈局與捲動修復 */
+      .fixed-table {
+        table-layout: fixed;
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .fixed-table th, .fixed-table td {
+        word-break: break-word;
+        white-space: normal;
+        padding: 10px 4px !important;
+        font-size: 11px;
+        line-height: 1.25;
+      }
+
+      .scroll-y-container {
+        height: 400px !important;
+        max-height: 400px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important; /* 強制移除水平捲動 */
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+        border: 1px solid #f3f4f6;
+        border-radius: 12px;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #fdf2f8;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #fbcfe8;
+        border-radius: 10px;
+      }
+
+      .big-number {
+        word-break: break-all;
+        line-height: 1.1;
+      }
+
+      /* 撤銷樣式 */
+      .voided-row {
+        opacity: 0.5;
+        text-decoration: line-through;
+        background-color: #f9fafb !important;
+      }
+      .void-badge {
+        font-size: 8px;
+        background: #ef4444; 
+        color: white;
+        padding: 1px 4px;
+        border-radius: 4px;
+        text-decoration: none !important;
+        display: inline-block;
+        margin-top: 2px;
+        font-weight: bold;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-orange-50">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
